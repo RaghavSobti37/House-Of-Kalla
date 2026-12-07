@@ -4,7 +4,8 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { TitlePairing } from "@/components/title-pairing";
 import handsCraft from "@/assets/hands-craft.jpg";
-import { portfolioProjects, type ProjectCategory } from "@/lib/portfolio-data";
+import { PhotoCarousel } from "@/components/photo-carousel";
+import { portfolioProjects, projectPhotos, type ProjectCategory } from "@/lib/portfolio-data";
 import { absoluteUrl, breadcrumbSchema, createSeo, jsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/portfolio/")({
@@ -95,31 +96,50 @@ function PortfolioPage() {
 
         <div className="mt-14 space-y-16">
           {visibleProjects.map((project) => (
-            <Link
+            <article
               key={project.slug}
-              to="/portfolio/$projectSlug"
-              params={{ projectSlug: project.slug }}
-              className="group grid gap-4 md:grid-cols-[1.1fr_1fr] md:items-end md:gap-8"
+              className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-8"
             >
-              <img
-                src={project.image}
-                alt={project.name}
-                className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:opacity-90"
-                loading="lazy"
+              <PhotoCarousel
+                photos={projectPhotos(project)}
+                aspectClassName="aspect-[4/3]"
+                label={`${project.name} photos`}
               />
               <div className="flex flex-col justify-end">
                 <p className="text-[12px] font-semibold tracking-[0.18em] text-gold">
                   {project.category}
                 </p>
                 <h3 className="mt-3 text-4xl font-semibold tracking-tight text-navy md:text-5xl">
-                  {project.name}
+                  <Link
+                    to="/portfolio/$projectSlug"
+                    params={{ projectSlug: project.slug }}
+                    className="hover:text-gold"
+                  >
+                    {project.name}
+                  </Link>
                 </h3>
                 <p className="mt-2 text-xl text-black">{project.service}</p>
                 <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">
                   {project.description}
                 </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    to="/portfolio/$projectSlug"
+                    params={{ projectSlug: project.slug }}
+                    className="border border-navy px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-navy hover:bg-navy hover:text-white"
+                  >
+                    VIEW PROJECT
+                  </Link>
+                  <Link
+                    to="/contact"
+                    search={{ project: project.slug }}
+                    className="bg-gold px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-white hover:opacity-90"
+                  >
+                    ENQUIRE ABOUT A SIMILAR SPACE
+                  </Link>
+                </div>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
 

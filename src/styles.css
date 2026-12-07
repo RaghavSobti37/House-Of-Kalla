@@ -98,6 +98,27 @@
   }
 }
 
+/* Products page: continuous auto-scrolling product strip */
+.product-marquee {
+  animation: marquee 70s linear infinite;
+  will-change: transform;
+}
+
+.product-marquee-viewport:hover .product-marquee,
+.product-marquee-viewport:focus-within .product-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-marquee {
+    animation: none;
+  }
+
+  .product-marquee-viewport {
+    overflow-x: auto;
+  }
+}
+
 @keyframes marqueeReverse {
   from {
     transform: translate3d(-50%, 0, 0);

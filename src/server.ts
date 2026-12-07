@@ -27,7 +27,9 @@ type ContactFormPayload = {
   fullName?: string;
   email?: string;
   phone?: string;
+  product?: string;
   furnitureType?: string;
+  projectReference?: string;
   materialPreference?: string;
   roomSpace?: string;
   budgetRange?: string;
@@ -103,7 +105,9 @@ async function handleContactForm(request: Request) {
     ["Name", name],
     ["Email", email],
     ["Phone", phone],
+    ["Product", clean(payload.product)],
     ["Furniture type", clean(payload.furnitureType)],
+    ["Project of interest", clean(payload.projectReference)],
     ["Material preference", clean(payload.materialPreference)],
     ["Room/Space", clean(payload.roomSpace)],
     ["Budget range", clean(payload.budgetRange)],

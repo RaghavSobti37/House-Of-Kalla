@@ -2,7 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { TitlePairing } from "@/components/title-pairing";
-import { portfolioProjects } from "@/lib/portfolio-data";
+import { PhotoCarousel } from "@/components/photo-carousel";
+import { portfolioProjects, projectPhotos } from "@/lib/portfolio-data";
 import { absoluteUrl, breadcrumbSchema, createSeo, jsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/portfolio/$projectSlug")({
@@ -86,22 +87,22 @@ function ProjectPage() {
             eyebrowClassName="uppercase"
           />
           <p className="mt-6 max-w-3xl text-xl leading-relaxed text-black">{project.description}</p>
+          <Link
+            to="/contact"
+            search={{ project: project.slug }}
+            className="mt-8 bg-gold px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-white hover:opacity-90"
+          >
+            ENQUIRE ABOUT A SIMILAR SPACE
+          </Link>
         </div>
       </section>
 
       <section className="mx-auto max-w-[1400px] px-6 pb-16 md:px-10">
-        <div className="project-fade relative aspect-[16/9] overflow-hidden bg-ink">
-          {project.gallery.map((image, index) => (
-            <img
-              key={image}
-              src={image}
-              alt={`${project.name} interior view ${index + 1}`}
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ animationDelay: `${index * 4}s` }}
-              loading="lazy"
-            />
-          ))}
-        </div>
+        <PhotoCarousel
+          photos={projectPhotos(project)}
+          aspectClassName="aspect-[4/3] md:aspect-[16/9]"
+          label={`${project.name} photos`}
+        />
       </section>
 
       <section className="bg-ink py-16 text-white">

@@ -106,11 +106,22 @@ function ProductsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
-          {products.map((product) => (
-            <ProductCard key={product.name} {...product} />
-          ))}
+      <section className="py-12" aria-label="Product collection">
+        <p className="mx-auto max-w-[1400px] px-6 text-center text-[12px] font-semibold tracking-[0.18em] text-gold md:px-10">
+          TAP A PIECE TO ENQUIRE
+        </p>
+        {/* Continuous auto-scrolling strip: list is rendered twice and translated -50% in a loop.
+            Pauses on hover/focus; respects prefers-reduced-motion (falls back to manual scroll). */}
+        <div className="product-marquee-viewport mt-8 overflow-hidden">
+          <div className="product-marquee flex w-max">
+            {[...products, ...products].map((product, index) => (
+              <ProductCard
+                key={`${product.name}-${index}`}
+                {...product}
+                duplicate={index >= products.length}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -119,22 +130,35 @@ function ProductsPage() {
   );
 }
 
-function ProductCard({ name, image }: { name: string; image: string }) {
+function ProductCard({
+  name,
+  image,
+  duplicate,
+}: {
+  name: string;
+  image: string;
+  duplicate: boolean;
+}) {
   return (
-    <article className="group">
+    <article
+      className="w-[78vw] shrink-0 px-3 sm:w-[46vw] md:w-[34vw] lg:w-[26vw]"
+      aria-hidden={duplicate || undefined}
+    >
       <Link
         to="/contact"
         search={{ product: name }}
+        tabIndex={duplicate ? -1 : undefined}
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
       >
         <div className="relative aspect-square overflow-hidden">
           <img
             src={image}
             alt={name}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+            className="h-full w-full object-cover"
             width={1600}
             height={1600}
             loading="lazy"
+            draggable={false}
           />
         </div>
         <h3 className="mt-5 text-center text-sm font-semibold uppercase tracking-[0.22em] text-foreground underline underline-offset-8 decoration-foreground/70">

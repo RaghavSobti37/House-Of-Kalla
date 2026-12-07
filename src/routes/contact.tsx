@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { FormEvent } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { portfolioProjects, type PortfolioProject } from "@/lib/portfolio-data";
+import { PRODUCT_NAMES } from "@/lib/product-names";
 import { MapPin, Clock } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
@@ -30,10 +32,14 @@ const showroomFadeImages = [
 ];
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (search: Record<string, unknown>): { product?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { product?: string; project?: string } => ({
     product:
       typeof search.product === "string" && search.product.trim()
         ? search.product.trim()
+        : undefined,
+    project:
+      typeof search.project === "string" && search.project.trim()
+        ? search.project.trim()
         : undefined,
   }),
   head: () => ({
@@ -79,11 +85,26 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const { product } = Route.useSearch();
-  const [type, setType] = useState<"FURNITURE" | "LUXURY INTERIOR">("FURNITURE");
+  const { product, project: projectSlug } = Route.useSearch();
+  const project = projectSlug
+    ? portfolioProjects.find((item) => item.slug === projectSlug)
+    : undefined;
+  const [type, setType] = useState<"FURNITURE" | "LUXURY INTERIOR">(
+    project && !product ? "LUXURY INTERIOR" : "FURNITURE",
+  );
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
-  const messageDefault = product ? `Inquiry about: ${product}` : "";
+  const messageDefault = product
+    ? `Inquiry about: ${product}`
+    : project
+      ? `I'd like to discuss a space similar to ${project.name}${project.city ? ` (${project.city})` : ""}.`
+      : "";
+
+  // Switch tab when arriving from a product or project link while already on /contact.
+  useEffect(() => {
+    if (product) setType("FURNITURE");
+    else if (project) setType("LUXURY INTERIOR");
+  }, [product, project]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -205,7 +226,11 @@ function ContactPage() {
               ))}
             </div>
 
-            {type === "FURNITURE" ? <FurnitureFields /> : <InteriorFields />}
+            {type === "FURNITURE" ? (
+              <FurnitureFields key={product ?? ""} product={product} />
+            ) : (
+              <InteriorFields key={project?.slug ?? ""} project={project} />
+            )}
 
             <div>
               <label className="text-[11px] font-semibold tracking-[0.2em] text-foreground/80">
@@ -305,7 +330,17 @@ function ContactPage() {
   );
 }
 
-function Field({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  defaultValue,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  defaultValue?: string;
+}) {
   return (
     <div>
       <label
@@ -318,6 +353,7 @@ function Field({ label, name, type = "text" }: { label: string; name: string; ty
         id={name}
         name={name}
         type={type}
+        defaultValue={defaultValue}
         required={["name", "fullName", "email", "phone"].includes(name)}
         className="mt-2 w-full border border-foreground/20 bg-transparent px-3 py-2 text-sm outline-none focus:border-navy"
       />
@@ -325,7 +361,19 @@ function Field({ label, name, type = "text" }: { label: string; name: string; ty
   );
 }
 
-function SelectField({ label, name, options }: { label: string; name: string; options: string[] }) {
+function SelectField({
+  label,
+  name,
+  options,
+  defaultValue,
+}: {
+  label: string;
+  name: string;
+  options: readonly string[];
+  defaultValue?: string;
+}) {
+  const allOptions =
+    defaultValue && !options.includes(defaultValue) ? [defaultValue, ...options] : options;
   return (
     <div>
       <label
@@ -337,10 +385,11 @@ function SelectField({ label, name, options }: { label: string; name: string; op
       <select
         id={name}
         name={name}
+        defaultValue={defaultValue ?? ""}
         className="mt-2 w-full border border-foreground/20 bg-transparent px-3 py-2 text-sm outline-none focus:border-navy"
       >
         <option value="">Select</option>
-        {options.map((option) => (
+        {allOptions.map((option) => (
           <option key={option} value={option}>
             {option}
           </option>
@@ -350,7 +399,7 @@ function SelectField({ label, name, options }: { label: string; name: string; op
   );
 }
 
-function FurnitureFields() {
+function FurnitureFields({ product }: { product?: string }) {
   return (
     <>
       <div className="grid gap-5 md:grid-cols-2">
@@ -360,9 +409,10 @@ function FurnitureFields() {
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         <SelectField
-          label="FURNITURE TYPE"
-          name="furnitureType"
-          options={["Sofa", "Bed", "Dining", "Storage", "Custom"]}
+          label="PRODUCT"
+          name="product"
+          options={PRODUCT_NAMES}
+          defaultValue={product}
         />
         <SelectField
           label="MATERIAL PREFERENCE"
@@ -382,7 +432,7 @@ function FurnitureFields() {
   );
 }
 
-function InteriorFields() {
+function InteriorFields({ project }: { project?: PortfolioProject }) {
   return (
     <>
       <div className="grid gap-5 md:grid-cols-2">
@@ -392,14 +442,21 @@ function InteriorFields() {
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         <SelectField
+          label="PROJECT OF INTEREST"
+          name="projectReference"
+          options={portfolioProjects.map((item) => item.name)}
+          defaultValue={project?.name}
+        />
+        <SelectField
           label="PROJECT TYPE"
           name="projectType"
           options={["Residential", "Hospitality", "Commercial"]}
+          defaultValue={project?.category}
         />
-        <Field label="PROPERTY SIZE / AREA (SQ FT)" name="propertySize" />
       </div>
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="LOCATION / CITY" name="location" />
+        <Field label="PROPERTY SIZE / AREA (SQ FT)" name="propertySize" />
+        <Field label="LOCATION / CITY" name="location" defaultValue={project?.city} />
         <SelectField
           label="TIMELINE"
           name="timeline"

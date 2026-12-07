@@ -5,11 +5,18 @@ import { SiteFooter } from "@/components/site-footer";
 import heroBedroom from "@/assets/hero-bedroom.jpg";
 import productKorta1 from "@/assets/product-korta-1.jpg";
 import productKorta2 from "@/assets/product-korta-2.jpg";
+import productSofa from "@/assets/product-sofa.jpg";
+import productDining from "@/assets/product-dining.jpg";
 import { portfolioProjects } from "@/lib/portfolio-data";
 import { clientLogos } from "@/lib/client-logos";
 import { ClientLogoMark } from "@/components/client-logo-mark";
 import { SectionHeading } from "@/components/section-heading";
 import { absoluteUrl, createSeo, jsonLd } from "@/lib/seo";
+
+const handpickedCategories = [
+  { name: "Sofas & Corner", detail: "Bespoke seating, made to order", image: productSofa },
+  { name: "Dining Table", detail: "Statement tables for every gathering", image: productDining },
+];
 
 export const Route = createFileRoute("/")({
   head: () => {
@@ -132,6 +139,91 @@ function Index() {
 
       <section className="mx-auto max-w-[1400px] px-6 pb-20 md:px-10">
         <SectionHeading
+          eyebrow="RESERVE OUR HANDPICKED PIECES"
+          title="Made available in limited numbers for an exclusive audience."
+        />
+        <div className="mt-10 grid items-center gap-8 md:grid-cols-[1fr_1.4fr]">
+          <div className="order-2 md:order-1 flex flex-col items-end text-right">
+            <Link
+              to="/contact"
+              search={{ product: "Korta Center Table" }}
+              className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
+            >
+              <h3 className="text-3xl font-bold md:text-4xl">Korta Center Table</h3>
+            </Link>
+            <p className="mt-2 max-w-xl text-xl text-black/85">
+              PATENTED BRONZE | COLLECTION OF 2025
+            </p>
+            <div className="mt-8 flex flex-col gap-3 w-fit">
+              <Link
+                to="/contact"
+                search={{ product: "Korta Center Table" }}
+                className="w-full text-center bg-gold px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-white hover:opacity-90"
+              >
+                SPEAK TO THE CURATOR
+              </Link>
+            </div>
+          </div>
+          <div className="order-1 md:order-2">
+            <Link
+              to="/contact"
+              search={{ product: "Korta Center Table" }}
+              className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
+            >
+              <div className="korta-fade relative aspect-square w-[calc((100%-0.75rem)/2*5/4)] overflow-hidden">
+                <img
+                  src={productKorta1}
+                  alt="Korta center table — view one"
+                  className="absolute inset-0 h-full w-full object-cover"
+                  width={700}
+                  height={875}
+                  loading="lazy"
+                />
+                <img
+                  src={productKorta2}
+                  alt="Korta center table — view two"
+                  className="absolute inset-0 h-full w-full object-cover"
+                  style={{ animationDelay: "5s" }}
+                  width={700}
+                  height={875}
+                  loading="lazy"
+                />
+              </div>
+            </Link>
+          </div>
+        </div>
+        <div className="mt-14 grid gap-8 md:grid-cols-2">
+          {handpickedCategories.map((category) => (
+            <Link
+              key={category.name}
+              to="/contact"
+              search={{ product: category.name }}
+              className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
+            >
+              <div className="aspect-[4/3] overflow-hidden">
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="h-full w-full object-cover"
+                  width={1600}
+                  height={1200}
+                  loading="lazy"
+                />
+              </div>
+              <div className="mt-4 flex items-baseline justify-between gap-4">
+                <h3 className="text-2xl font-bold md:text-3xl">{category.name}</h3>
+                <span className="text-[11px] font-semibold tracking-[0.16em] text-gold group-hover:underline">
+                  ENQUIRE
+                </span>
+              </div>
+              <p className="mt-1 text-lg text-black/75">{category.detail}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-6 pb-12 md:pb-16 md:px-10">
+        <SectionHeading
           eyebrow="DESIGN YOUR HOME WITH US"
           title="Transforming raw spaces into sanctuaries of warmth and light."
         />
@@ -188,63 +280,6 @@ function Index() {
               </Link>
             </div>
           ) : null}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1400px] px-6 pb-4 md:pb-6 md:px-10">
-        <SectionHeading
-          eyebrow="RESERVE OUR HANDPICKED PIECES"
-          title="Made available in limited numbers for an exclusive audience."
-        />
-        <div className="mt-10 grid items-center gap-8 md:grid-cols-[1fr_1.4fr]">
-          <div className="order-2 md:order-1 flex flex-col items-end text-right">
-            <Link
-              to="/contact"
-              search={{ product: "Korta Center Table" }}
-              className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
-            >
-              <h3 className="text-3xl font-bold md:text-4xl">Korta Center Table</h3>
-            </Link>
-            <p className="mt-2 max-w-xl text-xl text-black/85">
-              PATENTED BRONZE | COLLECTION OF 2025
-            </p>
-            <div className="mt-8 flex flex-col gap-3 w-fit">
-              <Link
-                to="/contact"
-                search={{ product: "Korta Center Table" }}
-                className="w-full text-center bg-gold px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-white hover:opacity-90"
-              >
-                SPEAK TO THE CURATOR
-              </Link>
-            </div>
-          </div>
-          <div className="order-1 md:order-2">
-            <Link
-              to="/contact"
-              search={{ product: "Korta Center Table" }}
-              className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
-            >
-              <div className="korta-fade relative aspect-square w-[calc((100%-0.75rem)/2*5/4)] overflow-hidden">
-                <img
-                  src={productKorta1}
-                  alt="Korta center table — view one"
-                  className="absolute inset-0 h-full w-full object-cover"
-                  width={700}
-                  height={875}
-                  loading="lazy"
-                />
-                <img
-                  src={productKorta2}
-                  alt="Korta center table — view two"
-                  className="absolute inset-0 h-full w-full object-cover"
-                  style={{ animationDelay: "5s" }}
-                  width={700}
-                  height={875}
-                  loading="lazy"
-                />
-              </div>
-            </Link>
-          </div>
         </div>
       </section>
 
