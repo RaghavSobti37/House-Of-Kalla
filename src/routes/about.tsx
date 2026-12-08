@@ -4,8 +4,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { SectionHeading } from "@/components/section-heading";
 import { UserRound } from "lucide-react";
 import workshop from "@/assets/workshop.jpg";
-import teamDirector from "@/assets/team-director.jpg";
-import teamKalpeet from "@/assets/team-kalpeet.jpg";
 import { absoluteUrl, breadcrumbSchema, createSeo, jsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
@@ -43,31 +41,25 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+// Founder portraits are pending: each bio shows a neutral "photo coming soon" frame.
 const team = [
   {
     name: "Sanjay Lunawat",
     role: "MANAGING DIRECTOR, KNCHAN ASSOCIATES",
     bio: "35 years in interior design. The belief that an unorganised industry could be made accountable. Present in every significant project decision since the first day.",
-    // Photo pending: renders a neutral placeholder until the real portrait is supplied.
-    image: undefined as string | undefined,
     reverse: false,
-    grayscale: true,
   },
   {
     name: "Samkeet Lunawat",
     role: "DIRECTOR, KNCHAN ASSOCIATES",
     bio: "Trained at IKEA USA. Returned to build something more considered, more personal, and more honest than anything the industry was offering. Leads product, manufacturing, and the House of Kalaa vision.",
-    image: teamDirector,
     reverse: true,
-    grayscale: true,
   },
   {
     name: "Kalpeet Lunawat",
     role: "FOUNDER, HOUSE OF KALAA",
     bio: "He is the point where the client's vision and the factory's capability meet. His unmatched domain knowledge and the rare ability to take what a client describes in words and show them exactly what it looks like in three dimensions before a single piece of material is touched.",
-    image: teamKalpeet,
     reverse: false,
-    grayscale: false,
   },
 ];
 
@@ -228,27 +220,16 @@ function AboutPage() {
                   <p className="max-w-xl text-l md:text-l leading-relaxed text-white/80">{m.bio}</p>
                 </div>
                 <div className={m.reverse ? "md:justify-self-start" : "md:justify-self-end"}>
-                  {m.image ? (
-                    <img
-                      src={m.image}
-                      alt={m.name}
-                      className={`aspect-[3/4] w-[260px] md:w-[280px] object-cover ${
-                        m.grayscale ? "grayscale" : ""
-                      }`}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div
-                      role="img"
-                      aria-label={`${m.name}, photo coming soon`}
-                      className="flex aspect-[3/4] w-[260px] flex-col items-center justify-center gap-4 border border-white/15 bg-white/[0.06] md:w-[280px]"
-                    >
-                      <UserRound className="h-20 w-20 text-white/30" strokeWidth={1} />
-                      <span className="text-[11px] font-semibold tracking-[0.2em] text-white/45">
-                        PHOTO COMING SOON
-                      </span>
-                    </div>
-                  )}
+                  <div
+                    role="img"
+                    aria-label={`${m.name}, photo coming soon`}
+                    className="flex aspect-[3/4] w-[260px] flex-col items-center justify-center gap-4 border border-white/15 bg-white/[0.06] md:w-[280px]"
+                  >
+                    <UserRound className="h-20 w-20 text-white/30" strokeWidth={1} />
+                    <span className="text-[11px] font-semibold tracking-[0.2em] text-white/45">
+                      PHOTO COMING SOON
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
