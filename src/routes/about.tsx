@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SectionHeading } from "@/components/section-heading";
+import { UserRound } from "lucide-react";
 import workshop from "@/assets/workshop.jpg";
-import teamSanjay from "@/assets/team-sanjay.jpg";
 import teamDirector from "@/assets/team-director.jpg";
 import teamKalpeet from "@/assets/team-kalpeet.jpg";
 import { absoluteUrl, breadcrumbSchema, createSeo, jsonLd } from "@/lib/seo";
@@ -48,7 +48,8 @@ const team = [
     name: "Sanjay Lunawat",
     role: "MANAGING DIRECTOR, KNCHAN ASSOCIATES",
     bio: "35 years in interior design. The belief that an unorganised industry could be made accountable. Present in every significant project decision since the first day.",
-    image: teamSanjay,
+    // Photo pending: renders a neutral placeholder until the real portrait is supplied.
+    image: undefined as string | undefined,
     reverse: false,
     grayscale: true,
   },
@@ -178,9 +179,12 @@ function AboutPage() {
                     <h3 className="mt-2 text-2xl font-semibold tracking-tight text-navy md:text-3xl">
                       {item.title}
                     </h3>
-                    <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground md:text-base">
-                      <span className="md:block md:whitespace-nowrap">{item.text[0]}</span>
-                      <span className="md:block md:whitespace-nowrap"> {item.text[1]}</span>
+                    <p
+                      className={`mt-4 max-w-[440px] text-[15px] leading-relaxed text-muted-foreground md:text-base ${
+                        isLeft ? "md:ml-auto" : ""
+                      }`}
+                    >
+                      {item.text.join(" ")}
                     </p>
                   </div>
                   <div aria-hidden className="hidden md:block" />
@@ -224,14 +228,27 @@ function AboutPage() {
                   <p className="max-w-xl text-l md:text-l leading-relaxed text-white/80">{m.bio}</p>
                 </div>
                 <div className={m.reverse ? "md:justify-self-start" : "md:justify-self-end"}>
-                  <img
-                    src={m.image}
-                    alt={m.name}
-                    className={`aspect-[3/4] w-[260px] md:w-[280px] object-cover ${
-                      m.grayscale ? "grayscale" : ""
-                    }`}
-                    loading="lazy"
-                  />
+                  {m.image ? (
+                    <img
+                      src={m.image}
+                      alt={m.name}
+                      className={`aspect-[3/4] w-[260px] md:w-[280px] object-cover ${
+                        m.grayscale ? "grayscale" : ""
+                      }`}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div
+                      role="img"
+                      aria-label={`${m.name}, photo coming soon`}
+                      className="flex aspect-[3/4] w-[260px] flex-col items-center justify-center gap-4 border border-white/15 bg-white/[0.06] md:w-[280px]"
+                    >
+                      <UserRound className="h-20 w-20 text-white/30" strokeWidth={1} />
+                      <span className="text-[11px] font-semibold tracking-[0.2em] text-white/45">
+                        PHOTO COMING SOON
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

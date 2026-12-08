@@ -19,6 +19,8 @@ type PhotoCarouselProps = {
   eager?: boolean;
   className?: string;
   label: string;
+  /** Called with the index of the photo now showing. */
+  onSelectedChange?: (index: number) => void;
 };
 
 export function PhotoCarousel({
@@ -28,6 +30,7 @@ export function PhotoCarousel({
   eager = false,
   className,
   label,
+  onSelectedChange,
 }: PhotoCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: photos.length > 1 });
   const [selected, setSelected] = useState(0);
@@ -48,6 +51,10 @@ export function PhotoCarousel({
       emblaApi.off("pointerDown", onPointerDown);
     };
   }, [emblaApi]);
+
+  useEffect(() => {
+    onSelectedChange?.(selected);
+  }, [selected, onSelectedChange]);
 
   useEffect(() => {
     if (!emblaApi || paused || interacted || photos.length < 2) return;

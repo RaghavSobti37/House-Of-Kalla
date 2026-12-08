@@ -241,7 +241,7 @@ function ContactPage() {
                 name="message"
                 rows={5}
                 defaultValue={messageDefault}
-                className="mt-2 w-full border border-foreground/20 bg-transparent px-3 py-2 text-sm outline-none focus:border-navy"
+                className={`${fieldBase} py-3`}
                 required
               />
             </div>
@@ -330,6 +330,10 @@ function ContactPage() {
   );
 }
 
+/** Shared look for every input, dropdown and textarea so the boxes line up. */
+const fieldBase =
+  "mt-2 block w-full rounded-none border border-foreground/20 bg-transparent px-4 text-sm text-foreground outline-none transition-colors focus:border-navy";
+
 function Field({
   label,
   name,
@@ -355,7 +359,7 @@ function Field({
         type={type}
         defaultValue={defaultValue}
         required={["name", "fullName", "email", "phone"].includes(name)}
-        className="mt-2 w-full border border-foreground/20 bg-transparent px-3 py-2 text-sm outline-none focus:border-navy"
+        className={`${fieldBase} h-12`}
       />
     </div>
   );
@@ -386,7 +390,7 @@ function SelectField({
         id={name}
         name={name}
         defaultValue={defaultValue ?? ""}
-        className="mt-2 w-full border border-foreground/20 bg-transparent px-3 py-2 text-sm outline-none focus:border-navy"
+        className={`${fieldBase} field-select h-12 cursor-pointer pr-10`}
       >
         <option value="">Select</option>
         {allOptions.map((option) => (

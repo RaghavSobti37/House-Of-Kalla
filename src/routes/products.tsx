@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { PhotoCarousel } from "@/components/photo-carousel";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import productsHero from "@/assets/products-hero.jpg";
@@ -72,7 +74,12 @@ export const Route = createFileRoute("/products")({
   component: ProductsPage,
 });
 
+const productPhotos = products.map((product) => ({ src: product.image, alt: product.name }));
+
 function ProductsPage() {
+  const [selected, setSelected] = useState(0);
+  const current = products[selected] ?? products[0];
+
   return (
     <div className="min-h-screen bg-background">
       <SiteNav />
@@ -106,65 +113,35 @@ function ProductsPage() {
         </div>
       </section>
 
-      <section className="py-12" aria-label="Product collection">
+      <section className="py-12 md:py-16" aria-label="Product collection">
         <p className="mx-auto max-w-[1400px] px-6 text-center text-[12px] font-semibold tracking-[0.18em] text-gold md:px-10">
-          TAP A PIECE TO ENQUIRE
+          THE COLLECTION
         </p>
-        {/* Continuous auto-scrolling strip: list is rendered twice and translated -50% in a loop.
-            Pauses on hover/focus; respects prefers-reduced-motion (falls back to manual scroll). */}
-        <div className="product-marquee-viewport mt-8 overflow-hidden">
-          <div className="product-marquee flex w-max">
-            {[...products, ...products].map((product, index) => (
-              <ProductCard
-                key={`${product.name}-${index}`}
-                {...product}
-                duplicate={index >= products.length}
-              />
-            ))}
+        {/* One square frame; the product photos slide through it (autoplay, arrows, swipe, dots). */}
+        <div className="mx-auto mt-8 w-full max-w-[560px] px-6 md:px-10 lg:max-w-[620px]">
+          <PhotoCarousel
+            photos={productPhotos}
+            aspectClassName="aspect-square"
+            label="Product collection"
+            autoplayMs={4000}
+            onSelectedChange={setSelected}
+          />
+          <div className="mt-6 flex flex-col items-center gap-4 text-center">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.22em] text-foreground">
+              {current.name}
+            </h2>
+            <Link
+              to="/contact"
+              search={{ product: current.name }}
+              className="bg-navy px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-white hover:bg-navy/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              ENQUIRE ABOUT THIS PIECE
+            </Link>
           </div>
         </div>
       </section>
 
       <SiteFooter />
     </div>
-  );
-}
-
-function ProductCard({
-  name,
-  image,
-  duplicate,
-}: {
-  name: string;
-  image: string;
-  duplicate: boolean;
-}) {
-  return (
-    <article
-      className="w-[78vw] shrink-0 px-3 sm:w-[46vw] md:w-[34vw] lg:w-[26vw]"
-      aria-hidden={duplicate || undefined}
-    >
-      <Link
-        to="/contact"
-        search={{ product: name }}
-        tabIndex={duplicate ? -1 : undefined}
-        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
-      >
-        <div className="relative aspect-square overflow-hidden">
-          <img
-            src={image}
-            alt={name}
-            className="h-full w-full object-cover"
-            width={1600}
-            height={1600}
-            loading="lazy"
-            draggable={false}
-          />
-        </div>
-        <h3 className="mt-5 text-center text-sm font-semibold uppercase tracking-[0.22em] text-foreground underline underline-offset-8 decoration-foreground/70">
-          {name}
-        </h3>
-      </Link>
-    </article>
   );
 }

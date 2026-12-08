@@ -78,13 +78,10 @@ for (const [, symbol, assetPath] of productImports) {
 }
 
 const responsiveChecks = [
-  ["continuous product carousel", /product-marquee/],
-  ["mobile card width", /w-\[78vw\]/],
-  ["tablet/desktop card widths", /md:w-\[34vw\]/],
-  ["cards link to pre-filled contact form", /search=\{\{ product: name \}\}/],
+  ["single-frame product carousel", /<PhotoCarousel/],
   ["square product frame", /aspect-square/],
-  ["full-bleed image fill", /object-cover/],
-  ["explicit image dimensions", /width=\{1600\}/],
+  ["bounded frame width", /max-w-\[560px\]/],
+  ["enquiry links to pre-filled contact form", /search=\{\{ product: current\.name \}\}/],
   ["responsive page padding", /md:px-10/],
   ["responsive hero type", /md:text-5xl/],
 ];
